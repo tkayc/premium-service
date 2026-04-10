@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Transfer Services - Fazanah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #1a1a1a;
+            --gold: #c9a961;
+            --cream: #f5f3ef;
+            --white: #ffffff;
+            --gray: #666666;
+            --light-gray: #e8e6e1;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--white);
+        }
+
+        /* Navigation - Same as homepage */
+        nav {
+            background-color: var(--charcoal);
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .service-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .service-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .service-hero p {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        /* Content Section */
+        .service-content {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 50px;
+        }
+
+        .content-intro {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .content-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .gold-line {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 0 auto 30px;
+        }
+
+        .content-intro p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+        }
+
+        .feature-item {
+            background-color: var(--cream);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+
+        .feature-item p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+
+        /* Process Section */
+        .process-section {
+            background-color: var(--cream);
+            padding: 100px 50px;
+            margin: 100px 0;
+        }
+
+        .process-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .process-steps {
+            max-width: 1000px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+
+        .process-step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--gray);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 50px;
+            background-color: var(--charcoal);
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 18px 45px;
+            border: 2px solid var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 60px 50px 30px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .service-hero h1 {
+                font-size: 42px;
+            }
+
+            .service-content {
+                padding: 0 30px;
+                margin: 60px auto;
+            }
+
+            .process-section {
+                padding: 60px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">FAZA<span>NAH</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="fleet.html">Fleet</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="service-hero">
+        <div>
+            <h1>Airport Transfer Services</h1>
+            <p>Seamless. Punctual. Luxurious.</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="service-content">
+        <div class="content-intro">
+            <h2>Arrive in Style, Depart with Ease</h2>
+            <div class="gold-line"></div>
+            <p>
+                Our airport transfer service ensures your journey begins and ends with sophistication. Whether you're
+                arriving for business or departing for leisure, Fazanah provides punctual, stress-free transportation
+                with meticulous attention to detail.
+            </p>
+        </div>
+
+        <!-- Features -->
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Flight Tracking</h3>
+                <p>We monitor your flight in real-time to ensure timely pickup, regardless of delays or early arrivals.
+                </p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Meet & Greet</h3>
+                <p>Your chauffeur will meet you at arrivals with a personalized nameplate for seamless identification.
+                </p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Luggage Assistance</h3>
+                <p>White-glove service includes professional handling of all luggage, ensuring care and convenience.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>24/7 Availability</h3>
+                <p>Round-the-clock service for early morning departures and late-night arrivals.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Premium Vehicles</h3>
+                <p>Travel in our fleet of luxury sedans and SUVs, immaculately maintained and fully equipped.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Expert Navigation</h3>
+                <p>Our chauffeurs know the optimal routes to ensure timely arrivals, avoiding traffic and delays.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <h2>How It Works</h2>
+        <div class="gold-line"></div>
+
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Book Your Transfer</h3>
+                <p>Reserve online, via WhatsApp, or by phone with your flight details.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Flight Monitoring</h3>
+                <p>We track your flight and adjust pickup time automatically if needed.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Meet Your Chauffeur</h3>
+                <p>Your driver greets you at arrivals with a nameplate and assists with luggage.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Enjoy Your Journey</h3>
+                <p>Relax in luxury as we transport you to your destination efficiently and comfortably.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Book Your Airport Transfer?</h2>
+        <div style="margin-top: 40px;">
+            <a href="booking.html" class="btn-primary">Book Now</a>
+            <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20book%20an%20airport%20transfer"
+                class="btn-primary" target="_blank">Book via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Fazanah. All rights reserved. | Wise. Knowledgeable. Intelligent.</p>
+    </footer>
+</body>
+
+</html>

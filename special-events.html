@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Events - Fazanah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --charcoal: #1a1a1a;
+            --gold: #c9a961;
+            --cream: #f5f3ef;
+            --white: #ffffff;
+            --gray: #666666;
+            --light-gray: #e8e6e1;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--white);
+        }
+        
+        nav {
+            background-color: var(--charcoal);
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .service-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519167758481-83f29da8c3f0?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .service-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .service-hero p {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+        
+        .service-content {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 50px;
+        }
+        
+        .content-intro {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .content-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .gold-line {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 0 auto 30px;
+        }
+        
+        .content-intro p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 80px 0;
+        }
+        
+        .image-item {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .image-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: var(--white);
+            padding: 30px 20px 20px;
+            font-size: 14px;
+            font-weight: 300;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+        }
+        
+        .feature-item {
+            background-color: var(--cream);
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: var(--white);
+        }
+        
+        .feature-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+        
+        .feature-item p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 80px 50px;
+            background-color: var(--charcoal);
+            color: var(--white);
+            margin-top: 100px;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 18px 45px;
+            border: 2px solid var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+        
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 60px 50px 30px;
+            text-align: center;
+        }
+        
+        footer p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        @media (max-width: 968px) {
+            nav {
+                padding: 20px 30px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .service-hero h1 {
+                font-size: 42px;
+            }
+            
+            .service-content {
+                padding: 0 30px;
+                margin: 60px auto;
+            }
+            
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">FAZA<span>NAH</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="fleet.html">Fleet</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+    
+    <section class="service-hero">
+        <div>
+            <h1>Special Events</h1>
+            <p>Unforgettable Moments. Impeccable Service.</p>
+        </div>
+    </section>
+    
+    <section class="service-content">
+        <div class="content-intro">
+            <h2>Arrive in Style for Every Celebration</h2>
+            <div class="gold-line"></div>
+            <p>
+                Special occasions deserve extraordinary transportation. Whether it's a milestone birthday, anniversary celebration, gala dinner, or exclusive private party, Fazanah ensures your arrival is as memorable as the event itself. Our premium chauffeur services add a touch of elegance and sophistication to your most important moments.
+            </p>
+        </div>
+        
+        <div class="image-grid">
+            <div class="image-item">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80" alt="Gala event">
+                <div class="image-caption">Grand entrances for gala dinners and black-tie events</div>
+            </div>
+            
+            <div class="image-item">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80" alt="Champagne celebration">
+                <div class="image-caption">Celebrate milestones with complimentary refreshments</div>
+            </div>
+            
+            <div class="image-item">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80" alt="Red carpet event">
+                <div class="image-caption">VIP treatment for award ceremonies and premieres</div>
+            </div>
+            
+            <div class="image-item">
+                <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=800&q=80" alt="Night cityscape">
+                <div class="image-caption">Safe, stylish transportation for evening celebrations</div>
+            </div>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🎊</div>
+                <h3>Event Coordination</h3>
+                <p>Work with our team to plan transportation logistics for your entire event schedule.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">🥂</div>
+                <h3>Special Touches</h3>
+                <p>Complimentary champagne, red carpet service, and customized amenities available.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📸</div>
+                <h3>Photo Opportunities</h3>
+                <p>Our immaculate vehicles provide the perfect backdrop for memorable photos.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">👔</div>
+                <h3>Dressed for the Occasion</h3>
+                <p>Chauffeurs in formal attire to match the elegance of your special event.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">🎵</div>
+                <h3>Personalized Experience</h3>
+                <p>Custom music playlists, temperature preferences, and route selections available.</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">⏱️</div>
+                <h3>Flexible Timing</h3>
+                <p>Wait time included for photos, coat check, and post-event celebrations.</p>
+            </div>
+        </div>
+        
+        <div class="content-intro" style="margin-top: 100px;">
+            <h2>Perfect For Every Celebration</h2>
+            <div class="gold-line"></div>
+        </div>
+        
+        <div class="features-grid" style="margin-top: 60px;">
+            <div class="feature-item">
+                <h3>Gala Dinners & Awards</h3>
+                <p>Make a grand entrance at charity galas, award ceremonies, and black-tie fundraisers.</p>
+            </div>
+            
+            <div class="feature-item">
+                <h3>Milestone Celebrations</h3>
+                <p>Birthdays, anniversaries, graduations, and retirement parties deserve luxury transportation.</p>
+            </div>
+            
+            <div class="feature-item">
+                <h3>Concert & Theatre</h3>
+                <p>Arrive relaxed and refreshed for concerts, opera, ballet, and theatrical performances.</p>
+            </div>
+            
+            <div class="feature-item">
+                <h3>Private Parties</h3>
+                <p>Exclusive gatherings, cocktail parties, and intimate celebrations with VIP treatment.</p>
+            </div>
+            
+            <div class="feature-item">
+                <h3>Prom & Formal Events</h3>
+                <p>Safe, sophisticated transportation for school formals, matric dances, and debutante balls.</p>
+            </div>
+            
+            <div class="feature-item">
+                <h3>Sporting Events</h3>
+                <p>Hassle-free transportation to rugby matches, golf tournaments, and premium sporting events.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <h2>Make Your Event Extraordinary</h2>
+        <div style="margin-top: 40px;">
+            <a href="booking.html" class="btn-primary">Book Your Event</a>
+            <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20special%20event%20transportation" class="btn-primary" target="_blank">Discuss Your Event</a>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2026 Fazanah. All rights reserved. | Wise. Knowledgeable. Intelligent.</p>
+    </footer>
+</body>
+</html>

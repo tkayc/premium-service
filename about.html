@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Fazanah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --charcoal: #1a1a1a;
+            --gold: #c9a961;
+            --cream: #f5f3ef;
+            --white: #ffffff;
+            --gray: #666666;
+            --light-gray: #e8e6e1;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--white);
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--charcoal);
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        /* Hero Section */
+        .about-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('images/car-open.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .about-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .about-hero p {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+        
+        /* Content Sections */
+        .about-content {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 50px;
+        }
+        
+        .content-section {
+            margin-bottom: 100px;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .gold-line {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 0 auto 40px;
+        }
+        
+        .section-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        
+        .column-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+        }
+        
+        .column-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+        
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .value-card {
+            background-color: var(--cream);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: var(--white);
+        }
+        
+        .value-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+        
+        .value-card p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+        
+        /* Founder Section */
+        .founder-section {
+            background-color: var(--charcoal);
+            padding: 100px 50px;
+            color: var(--white);
+            margin-top: 100px;
+        }
+        
+        .founder-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .founder-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+        }
+        
+        .founder-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+        
+        .founder-title {
+            font-size: 16px;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        
+        .founder-info p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--cream);
+            padding: 80px 50px;
+            margin-top: 100px;
+        }
+        
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            text-align: center;
+        }
+        
+        .stat-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            font-size: 14px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 50px;
+            background-color: var(--charcoal);
+            color: var(--white);
+        }
+        
+        .cta-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 18px 45px;
+            border: 2px solid var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 60px 50px 30px;
+            text-align: center;
+        }
+        
+        footer p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 20px 30px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .about-hero h1 {
+                font-size: 42px;
+            }
+            
+            .about-content {
+                padding: 0 30px;
+                margin: 60px auto;
+            }
+            
+            .two-column,
+            .founder-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .column-image,
+            .founder-image {
+                height: 350px;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">FAZA<span>NAH</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="fleet.html">Fleet</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div>
+            <h1>About Fazanah</h1>
+            <p>Wise. Knowledgeable. Intelligent.</p>
+        </div>
+    </section>
+    
+    <!-- About Content -->
+    <section class="about-content">
+        <!-- Our Story -->
+        <div class="content-section">
+            <h2 class="section-title">Our Story</h2>
+            <div class="gold-line"></div>
+            
+            <div class="two-column">
+                <img src="images/d1.jpg" alt="Luxury vehicle" class="column-image">
+                
+                <div class="column-content">
+                    <h3>A New Vision for Luxury Transport</h3>
+                    <p class="section-text">
+                        Fazanah is hardly your common or garden chauffeur service. We are a brand-new company with fresh ideas and an innovative approach towards transporting clients in complete luxury. Founded with a vision to redefine excellence in chauffeur services, we bring a hunger for perfection that sets us apart.
+                    </p>
+                    <p class="section-text">
+                        Being a start-up, we're ravenously hungry for success, which means we can only thrive by constantly going the extra mile with our White Glove level of service. Every journey is an opportunity to exceed expectations, and every client is treated with the distinction they deserve.
+                    </p>
+                    <p class="section-text">
+                        The name "Fazanah" means wise, knowledgeable, and intelligent—qualities that permeate every aspect of our service delivery, from our professional chauffeurs to our meticulously maintained fleet.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Our Values -->
+        <div class="content-section">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="gold-line"></div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h4>Excellence</h4>
+                    <p>We pursue perfection in every detail, from vehicle presentation to service delivery, ensuring an unparalleled experience.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h4>Discretion</h4>
+                    <p>Your privacy is paramount. Our team maintains absolute confidentiality and professional boundaries at all times.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h4>Reliability</h4>
+                    <p>Punctuality and dependability are non-negotiable. We honor our commitments with unwavering consistency.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h4>Luxury</h4>
+                    <p>We believe luxury is in the details—from immaculate vehicles to personalized service touches.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- What Sets Us Apart -->
+        <div class="content-section">
+            <h2 class="section-title">What Sets Us Apart</h2>
+            <div class="gold-line"></div>
+            
+            <div class="two-column">
+                <div class="column-content">
+                    <h3>A Different Perspective</h3>
+                    <p class="section-text">
+                        Fazanah also differs from the traditional man's world of chauffeuring services. Our leadership brings a fresh perspective to an industry that has long operated in predictable patterns.
+                    </p>
+                    <p class="section-text">
+                        We understand that modern luxury travel requires more than just a nice vehicle—it demands cultural sensitivity, emotional intelligence, and an innate understanding of diverse client needs. This insight shapes our training programs and service philosophy.
+                    </p>
+                    <p class="section-text">
+                        Our team is carefully selected not just for driving skills, but for their ability to read situations, anticipate needs, and deliver service that feels both professional and genuinely caring.
+                    </p>
+                </div>
+                
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80" alt="Professional team" class="column-image">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Founder Section -->
+    <section class="founder-section">
+        <div class="founder-content">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Lucy Fadzanayi Tiyago" class="founder-image">
+            
+            <div class="founder-info">
+                <h3>Lucy Fadzanayi Tiyago</h3>
+                <p class="founder-title">Founder & CEO</p>
+                
+                <p>
+                    Lucy Fadzanayi Tiyago is a young Black female entrepreneur powered by high-octane enthusiasm and an unwavering commitment to excellence. Her journey to founding Fazanah was shaped by years of experience working with an impressive portfolio of blue-chip corporations.
+                </p>
+                <p>
+                    Through her corporate career, Lucy developed an intimate understanding of the requirements of sophisticated, discerning clients—from C-suite executives to international dignitaries. She recognized a gap in the market for truly personalized, intelligent luxury transportation.
+                </p>
+                <p>
+                    Lucy's vision for Fazanah goes beyond simply providing transportation. She has created a service that embodies wisdom, knowledge, and intelligence in every interaction, setting new standards for what luxury chauffeur services can and should be.
+                </p>
+                <p>
+                    Her leadership style combines strategic thinking with genuine passion for service excellence, inspiring the entire Fazanah team to consistently exceed expectations.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4>100%</h4>
+                <p>Client Satisfaction</p>
+            </div>
+            
+            <div class="stat-item">
+                <h4>24/7</h4>
+                <p>Availability</p>
+            </div>
+            
+            <div class="stat-item">
+                <h4>5★</h4>
+                <p>Service Rating</p>
+            </div>
+            
+            <div class="stat-item">
+                <h4>Premium</h4>
+                <p>Fleet Vehicles</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Experience the Fazanah Difference</h2>
+        <div style="margin-top: 40px;">
+            <a href="booking.html" class="btn-primary">Book Your Journey</a>
+            <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20learn%20more%20about%20Fazanah" class="btn-primary" target="_blank">Get in Touch</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Fazanah. All rights reserved. | Wise. Knowledgeable. Intelligent.</p>
+    </footer>
+</body>
+</html>

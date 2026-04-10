@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazanah - Premium Chauffeur Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #1a1a1a;
+            --gold: #c9a961;
+            --cream: #f5f3ef;
+            --white: #ffffff;
+            --gray: #666666;
+            --light-gray: #e8e6e1;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Navigation */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), url('images/fleet.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Navigation */
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: rgba(26, 26, 26, 0.95);
+            min-width: 250px;
+            padding: 20px 0;
+            margin-top: 15px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content {
+            display: none;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 30px;
+            font-size: 13px;
+        }
+
+        .dropdown-content a::after {
+            display: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(201, 169, 97, 0.1);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--white);
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: var(--gold);
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 18px 45px;
+            border: 2px solid var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            padding: 18px 45px;
+            border: 2px solid var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--charcoal);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 120px 50px;
+            background-color: var(--cream);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .about-content .gold-line {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            height: 500px;
+            background: url('images/car-boot.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--gold);
+            z-index: -1;
+        }
+
+        /* Services Overview */
+        .services-overview {
+            padding: 120px 50px;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .services-overview h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .services-overview .gold-line {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 0 auto 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--cream);
+            padding: 50px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(3px);
+        }
+
+
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .service-card a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .service-card a:hover {
+            color: var(--charcoal);
+        }
+
+        /* Fleet Section */
+        .fleet-section {
+            padding: 120px 50px;
+            background-color: var(--charcoal);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .fleet-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .fleet-section .gold-line {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 0 auto 60px;
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .fleet-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .fleet-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.2);
+        }
+
+        .fleet-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .fleet-info {
+            padding: 30px;
+            text-align: left;
+        }
+
+        .fleet-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        .fleet-info p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 80px 50px 40px;
+            border-top: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto 50px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--light-gray);
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(201, 169, 97, 0.1);
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.6);
+        }
+
+
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                padding: 80px 30px;
+            }
+
+            .services-overview,
+            .fleet-section {
+                padding: 80px 30px;
+            }
+
+            footer {
+                padding: 60px 30px 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section with Navigation -->
+    <section class="hero-section">
+        <nav>
+            <div class="logo">FAZA<span>NAH</span></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Services ▾</a>
+                    <div class="dropdown-content">
+                        <a href="airport-transfer.html">Airport Transfers</a>
+                        <a href="corporate.html">Corporate Services</a>
+                        <a href="diplomatic.html">Diplomatic Services</a>
+                        <a href="wedding-services.html">Wedding Services</a>
+
+                    </div>
+                </li>
+                <li><a href="fleet.html">Our Fleet</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="hero-title">Experience Luxury First-Hand</h1>
+            <p class="hero-subtitle">White Glove Chauffeur Service</p>
+            <p class="hero-description">
+                Fazanah delivers unparalleled luxury transportation with sophistication, discretion, and impeccable
+                service. From airport transfers to diplomatic engagements, we redefine excellence in every journey.
+            </p>
+            <div class="hero-buttons">
+                <a href="booking.html" class="btn-primary">Reserve Your Ride</a>
+                <a href="fleet.html" class="btn-secondary">View Our Fleet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2>Wise. Knowledgeable. Intelligent.</h2>
+            <div class="gold-line"></div>
+            <p>
+                Fazanah is hardly your common or garden chauffeur service. We are a brand-new company with fresh ideas
+                and an innovative approach towards transporting clients in complete luxury.
+            </p>
+            <p>
+                Being a start-up, we're ravenously hungry, meaning we can only succeed by constantly going the extra
+                mile with our White Glove level of service. Our founder and CEO, Lucy Fadzanayi Tiyago, brings extensive
+                experience from blue-chip corporates, ensuring we understand the requirements of sophisticated,
+                discerning clients.
+            </p>
+            <p>
+                The name Fazanah means wise, knowledgeable, and intelligent—qualities that define every aspect of our
+                service.
+            </p>
+            <a href="about.html" class="btn-primary" style="margin-top: 20px;">Learn More About Us</a>
+        </div>
+        <div class="about-image"></div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <h2>Our Premium Services</h2>
+        <div class="gold-line"></div>
+
+        <div class="services-grid airport-card">
+            <div class="service-card">
+
+                <h3>Airport Transfers</h3>
+                <p>Seamless, punctual airport transportation with meet-and-greet service and flight tracking.</p>
+                <a href="airport-transfer.html">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+
+                <h3>Corporate Services</h3>
+                <p>Executive transportation for business meetings, conferences, and corporate events.</p>
+                <a href="corporate.html">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+
+                <h3>Diplomatic Services</h3>
+                <p>Discreet, secure transportation for diplomats and high-profile individuals.</p>
+                <a href="diplomatic.html">Learn More →</a>
+            </div>
+
+            <div class="service-card wedding-card">
+                <h3>Wedding Chauffeur Services</h3>
+                <p>Arrive in elegance on your special day with luxury vehicles, professional chauffeurs, and tailored
+                    transport for the bridal party and guests.</p>
+                <a href="wedding-services.html">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section class="fleet-section">
+        <h2>Our Distinguished Fleet</h2>
+        <div class="gold-line"></div>
+
+        <div class="fleet-grid">
+            <div class="fleet-item">
+                <img src="images/s-class.jpg" alt="Mercedes S-Class" class="fleet-image">
+                <div class="fleet-info">
+                    <h3>Mercedes-Benz S-Class</h3>
+                    <p>The epitome of luxury and comfort. Perfect for executive travel with advanced technology and
+                        refined elegance.</p>
+                </div>
+            </div>
+
+            <div class="fleet-item">
+                <img src="images/bmw-suv.jpg" alt="BMW 7 Series" class="fleet-image">
+                <div class="fleet-info">
+                    <h3>BMW SUV</h3>
+                    <p>Dynamic luxury with cutting-edge features. Ideal for business professionals seeking comfort and
+                        performance.</p>
+                </div>
+            </div>
+
+            <div class="fleet-item">
+                <img src="images/rover-suv.jpg" alt="Range Rover" class="fleet-image">
+                <div class="fleet-info">
+                    <h3>Range Rover</h3>
+                    <p>Commanding presence with unmatched versatility. Premium comfort for any occasion or terrain.</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="fleet.html" class="btn-secondary" style="margin-top: 60px;">View Complete Fleet</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Fazanah</h3>
+                <p>Premium chauffeur service delivering white-glove luxury transportation across South Africa.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="fleet.html">Our Fleet</a></li>
+                    <li><a href="booking.html">Book Now</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="airport-transfer.html">Airport Transfers</a></li>
+                    <li><a href="corporate.html">Corporate Services</a></li>
+                    <li><a href="diplomatic.html">Diplomatic Services</a></li>
+                    <li><a href="special-events.html">Special Events</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: bookings@fazanah.com</p>
+                <p>Phone: +27 11 123 4567</p>
+                <p>Address: Johannesburg, South Africa</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fazanah. All rights reserved. | Wise. Knowledgeable. Intelligent.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20book%20a%20chauffeur%20service"
+        class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    </a>
+
+    <script>
+        const dropdown = document.querySelector('.dropdown > a');
+        const dropdownContent = document.querySelector('.dropdown-content');
+
+        dropdown.addEventListener('click', (e) => {
+            e.preventDefault(); // prevents link jump
+            dropdownContent.classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>
