@@ -12,6 +12,39 @@
         rel="stylesheet">
 
     <style>
+        /* 1. Hide mobile header by default */
+        .mobile-header {
+            display: none;
+            padding: 15px 25px;
+            background-color: var(--charcoal);
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gold);
+            width: 100%;
+        }
+
+        .back-link-mobile {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 2. Responsive Logic */
+        @media (max-width: 968px) {
+            .mobile-header {
+                display: flex;
+                /* Show only on mobile */
+            }
+
+            nav {
+                display: none !important;
+                /* Hide desktop nav on mobile */
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -303,6 +336,10 @@
 
 <body>
     <!-- Navigation -->
+     <div class="mobile-header">
+        <a href="index.html" class="logo">FAZA<span>NAH</span></a>
+        <a href="index.html" class="back-link-mobile">← Back to Home</a>
+    </div>
     <nav>
         <a href="index.html" class="logo">FAZA<span>NAH</span></a>
         <ul class="nav-links">

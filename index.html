@@ -173,7 +173,8 @@
             transform: translate(-50%, -50%);
             text-align: center;
             color: var(--white);
-            max-width: 900px;
+            width: 95%;
+            max-width:  1100px;
             padding: 0 20px;
         }
 
@@ -200,8 +201,11 @@
         .hero-description {
             font-size: 16px;
             line-height: 1.8;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
             font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
             animation: fadeInUp 1s ease 0.4s both;
         }
 
@@ -602,6 +606,13 @@
                 padding: 80px 30px;
             }
 
+            .hero-content {
+                top: 60%;
+                /* Push it down further to avoid the nav */
+                padding-top: 80px;
+                /* Create a buffer zone */
+            }
+
             footer {
                 padding: 60px 30px 30px;
             }
@@ -616,6 +627,30 @@
             .btn-secondary {
                 width: 100%;
                 text-align: center;
+            }
+        }
+
+        @media (max-width: 968px) {
+            /* ... existing nav padding ... */
+
+            .nav-links {
+                display: none;
+                /* Keep hidden by default */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                /* Sits right below the nav bar */
+                left: 0;
+                width: 100%;
+                background-color: rgba(26, 26, 26, 0.95);
+                padding: 20px;
+                text-align: center;
+                gap: 20px;
+            }
+
+            /* This class will be toggled by JavaScript */
+            .nav-links.active {
+                display: flex;
             }
         }
     </style>
@@ -816,6 +851,16 @@
         dropdown.addEventListener('click', (e) => {
             e.preventDefault(); // prevents link jump
             dropdownContent.classList.toggle('show');
+        });
+
+        const menuToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+
+            // Optional: Animate hamburger to X (visual feedback)
+            menuToggle.classList.toggle('open');
         });
     </script>
 </body>

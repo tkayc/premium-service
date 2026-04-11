@@ -1,20 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding Services - Fazanah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
     <style>
+        /* 1. Hide mobile header by default */
+        .mobile-header {
+            display: none;
+            padding: 15px 25px;
+            background-color: var(--charcoal);
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gold);
+            width: 100%;
+        }
+
+        .back-link-mobile {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 2. Responsive Logic */
+        @media (max-width: 968px) {
+            .mobile-header {
+                display: flex;
+                /* Show only on mobile */
+            }
+
+            nav {
+                display: none !important;
+                /* Hide desktop nav on mobile */
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         :root {
             --charcoal: #1a1a1a;
             --gold: #c9a961;
@@ -23,13 +59,13 @@
             --gray: #666666;
             --light-gray: #e8e6e1;
         }
-        
+
         body {
             font-family: 'Montserrat', sans-serif;
             color: var(--charcoal);
             background-color: var(--white);
         }
-        
+
         nav {
             background-color: var(--charcoal);
             padding: 25px 50px;
@@ -37,7 +73,7 @@
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .logo {
             font-family: 'Cormorant Garamond', serif;
             font-size: 28px;
@@ -46,17 +82,17 @@
             letter-spacing: 2px;
             text-decoration: none;
         }
-        
+
         .logo span {
             color: var(--gold);
         }
-        
+
         .nav-links {
             display: flex;
             gap: 30px;
             list-style: none;
         }
-        
+
         .nav-links a {
             color: var(--white);
             text-decoration: none;
@@ -66,14 +102,14 @@
             text-transform: uppercase;
             transition: color 0.3s ease;
         }
-        
+
         .nav-links a:hover {
             color: var(--gold);
         }
-        
+
         .service-hero {
             height: 60vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=80');
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1600&q=80');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -82,7 +118,7 @@
             text-align: center;
             color: var(--white);
         }
-        
+
         .service-hero h1 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 64px;
@@ -90,7 +126,7 @@
             margin-bottom: 20px;
             letter-spacing: 2px;
         }
-        
+
         .service-hero p {
             font-size: 18px;
             font-weight: 300;
@@ -98,32 +134,32 @@
             color: var(--gold);
             text-transform: uppercase;
         }
-        
+
         .service-content {
             max-width: 1200px;
             margin: 100px auto;
             padding: 0 50px;
         }
-        
+
         .content-intro {
             text-align: center;
             margin-bottom: 80px;
         }
-        
+
         .content-intro h2 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 42px;
             font-weight: 700;
             margin-bottom: 20px;
         }
-        
+
         .gold-line {
             width: 80px;
             height: 2px;
             background-color: var(--gold);
             margin: 0 auto 30px;
         }
-        
+
         .content-intro p {
             font-size: 16px;
             line-height: 1.9;
@@ -131,62 +167,62 @@
             max-width: 800px;
             margin: 0 auto;
         }
-        
+
         .image-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 30px;
             margin: 80px 0;
         }
-        
+
         .image-item {
             position: relative;
             height: 350px;
             overflow: hidden;
         }
-        
+
         .image-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.4s ease;
         }
-        
+
         .image-item:hover img {
             transform: scale(1.05);
         }
-        
+
         .image-caption {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
             color: var(--white);
             padding: 30px 20px 20px;
             font-size: 14px;
             font-weight: 300;
         }
-        
+
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 40px;
             margin: 80px 0;
         }
-        
+
         .feature-item {
             background-color: var(--cream);
             padding: 40px;
             text-align: center;
             transition: all 0.3s ease;
         }
-        
+
         .feature-item:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
-        
+
         .feature-icon {
             width: 60px;
             height: 60px;
@@ -199,7 +235,7 @@
             font-size: 24px;
             color: var(--white);
         }
-        
+
         .feature-item h3 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 22px;
@@ -207,13 +243,13 @@
             margin-bottom: 15px;
             color: var(--charcoal);
         }
-        
+
         .feature-item p {
             font-size: 14px;
             line-height: 1.8;
             color: var(--gray);
         }
-        
+
         .cta-section {
             text-align: center;
             padding: 80px 50px;
@@ -221,14 +257,14 @@
             color: var(--white);
             margin-top: 100px;
         }
-        
+
         .cta-section h2 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 42px;
             font-weight: 700;
             margin-bottom: 30px;
         }
-        
+
         .btn-primary {
             display: inline-block;
             background-color: var(--gold);
@@ -244,53 +280,59 @@
             text-decoration: none;
             margin: 0 10px;
         }
-        
+
         .btn-primary:hover {
             background-color: transparent;
             color: var(--gold);
         }
-        
+
         footer {
             background-color: var(--charcoal);
             color: var(--white);
             padding: 60px 50px 30px;
             text-align: center;
         }
-        
+
         footer p {
             font-size: 13px;
             color: var(--gray);
         }
-        
+
         @media (max-width: 968px) {
             nav {
                 padding: 20px 30px;
             }
-            
+
             .nav-links {
                 display: none;
             }
-            
+
             .service-hero h1 {
                 font-size: 42px;
             }
-            
+
             .service-content {
                 padding: 0 30px;
                 margin: 60px auto;
             }
-            
+
             .image-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .features-grid {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
+
 <body>
+
+    <div class="mobile-header">
+        <a href="index.html" class="logo">FAZA<span>NAH</span></a>
+        <a href="index.html" class="back-link-mobile">← Back to Home</a>
+    </div>
     <nav>
         <a href="index.html" class="logo">FAZA<span>NAH</span></a>
         <ul class="nav-links">
@@ -300,45 +342,47 @@
             <li><a href="about.html">About</a></li>
         </ul>
     </nav>
-    
+
     <section class="service-hero">
         <div>
             <h1>Wedding Services</h1>
             <p>Your Perfect Day. Our Privilege.</p>
         </div>
     </section>
-    
+
     <section class="service-content">
         <div class="content-intro">
             <h2>Elegant Transportation for Your Special Day</h2>
             <div class="gold-line"></div>
             <p>
-                Your wedding day is one of life's most treasured moments. Fazanah provides luxury wedding transportation that adds elegance and sophistication to your celebration. From the bride's arrival to the couple's grand exit, we ensure every journey is as beautiful and memorable as the ceremony itself.
+                Your wedding day is one of life's most treasured moments. Fazanah provides luxury wedding transportation
+                that adds elegance and sophistication to your celebration. From the bride's arrival to the couple's
+                grand exit, we ensure every journey is as beautiful and memorable as the ceremony itself.
             </p>
         </div>
-        
+
         <div class="image-grid">
             <div class="image-item">
                 <img src="images/w2.jpg" alt="Wedding couple with luxury car">
                 <div class="image-caption">Arrive in style with our immaculately presented luxury fleet</div>
             </div>
-            
+
             <div class="image-item">
                 <img src="images/wb.jpg" alt="Wedding ">
                 <div class="image-caption">Coordinated transportation for your entire wedding party</div>
             </div>
-            
+
             <div class="image-item">
                 <img src="images/w1.jpg" alt="Wedding ">
                 <div class="image-caption">Thoughtful details and personalized touches throughout</div>
             </div>
-            
+
             <div class="image-item">
                 <img src="images/w3.jpg" alt="Wedding ">
                 <div class="image-caption">Seamless transitions between ceremony and reception venues</div>
             </div>
         </div>
-        
+
 
         <div class="content-intro" style="margin-top: 100px;">
             <h2>Comprehensive Wedding Packages</h2>
@@ -347,85 +391,94 @@
 
         <div class="features-grid">
             <div class="feature-item">
-                
+
                 <h3>Bridal Arrival</h3>
                 <p>Red carpet service and champagne for the bride's grand entrance to the ceremony.</p>
             </div>
-            
+
             <div class="feature-item">
-                
+
                 <h3>Newlywed Transport</h3>
                 <p>Private, romantic journey for the happy couple with complimentary refreshments.</p>
             </div>
-            
+
             <div class="feature-item">
-                
+
                 <h3>Guest Shuttles</h3>
                 <p>Coordinated shuttle service for wedding guests between venues and accommodations.</p>
             </div>
-            
+
             <div class="feature-item">
-                
+
                 <h3>Photo Session</h3>
                 <p>Vehicle available for wedding photos and video shoots at scenic locations.</p>
             </div>
-            
+
             <div class="feature-item">
-                
+
                 <h3>Custom Decoration</h3>
                 <p>Vehicles adorned with ribbons, flowers, and decorations to match your theme.</p>
             </div>
-            
+
             <div class="feature-item">
-                
+
                 <h3>Timeline Coordination</h3>
                 <p>Work with your wedding planner to ensure perfect timing throughout the day.</p>
             </div>
         </div>
-        
-        
-        
+
+
+
         <div class="features-grid" style="margin-top: 60px;">
             <div class="feature-item">
                 <h3>Classic Package</h3>
-                <p>Bridal transport from home to ceremony, plus newlywed transfer to reception. Includes 4 hours of service and red carpet arrival.</p>
+                <p>Bridal transport from home to ceremony, plus newlywed transfer to reception. Includes 4 hours of
+                    service and red carpet arrival.</p>
             </div>
-            
+
             <div class="feature-item">
                 <h3>Premium Package</h3>
-                <p>Full-day coverage including bridal prep, ceremony, photo locations, and reception. Includes guest shuttle service and extended waiting time.</p>
+                <p>Full-day coverage including bridal prep, ceremony, photo locations, and reception. Includes guest
+                    shuttle service and extended waiting time.</p>
             </div>
-            
+
             <div class="feature-item">
                 <h3>Luxury Package</h3>
-                <p>Multi-vehicle coordination for bridal party and parents, champagne service, custom decorations, and dedicated wedding coordinator.</p>
+                <p>Multi-vehicle coordination for bridal party and parents, champagne service, custom decorations, and
+                    dedicated wedding coordinator.</p>
             </div>
-            
+
             <div class="feature-item">
                 <h3>Destination Weddings</h3>
-                <p>Specialized service for out-of-town celebrations including airport pickups, multi-day coverage, and local area expertise.</p>
+                <p>Specialized service for out-of-town celebrations including airport pickups, multi-day coverage, and
+                    local area expertise.</p>
             </div>
         </div>
-        
+
         <div class="content-intro" style="margin-top: 100px;">
             <h2>Why Choose Fazanah for Your Wedding</h2>
             <div class="gold-line"></div>
             <p style="margin-top: 30px;">
-                We understand the importance of flawless execution on your wedding day. Our experienced team has coordinated hundreds of weddings, ensuring punctuality, elegance, and attention to every detail. From pre-wedding consultations to day-of coordination, we work seamlessly with your wedding planner and vendors to create a stress-free experience.
+                We understand the importance of flawless execution on your wedding day. Our experienced team has
+                coordinated hundreds of weddings, ensuring punctuality, elegance, and attention to every detail. From
+                pre-wedding consultations to day-of coordination, we work seamlessly with your wedding planner and
+                vendors to create a stress-free experience.
             </p>
         </div>
     </section>
-    
+
     <section class="cta-section">
         <h2>Let's Plan Your Perfect Wedding Transportation</h2>
         <div style="margin-top: 40px;">
             <a href="booking.html" class="btn-primary">Request Wedding Quote</a>
-            <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20wedding%20transportation" class="btn-primary" target="_blank">Schedule Consultation</a>
+            <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20wedding%20transportation"
+                class="btn-primary" target="_blank">Schedule Consultation</a>
         </div>
     </section>
-    
+
     <footer>
         <p>&copy; 2026 Fazanah. All rights reserved. | Wise. Knowledgeable. Intelligent.</p>
     </footer>
 </body>
+
 </html>

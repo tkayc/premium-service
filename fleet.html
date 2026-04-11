@@ -1,20 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Fleet - Fazanah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
     <style>
+        /* 1. Hide mobile header by default */
+        .mobile-header {
+            display: none;
+            padding: 15px 25px;
+            background-color: var(--charcoal);
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gold);
+            width: 100%;
+        }
+
+        .back-link-mobile {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 2. Responsive Logic */
+        @media (max-width: 968px) {
+            .mobile-header {
+                display: flex;
+                /* Show only on mobile */
+            }
+
+            nav {
+                display: none !important;
+                /* Hide desktop nav on mobile */
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         :root {
             --charcoal: #1a1a1a;
             --gold: #c9a961;
@@ -23,13 +59,26 @@
             --gray: #666666;
             --light-gray: #e8e6e1;
         }
-        
+
         body {
             font-family: 'Montserrat', sans-serif;
             color: var(--charcoal);
             background-color: var(--white);
         }
-        
+
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--white);
+        }
+
         /* Navigation */
         nav {
             background-color: var(--charcoal);
@@ -38,7 +87,7 @@
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .logo {
             font-family: 'Cormorant Garamond', serif;
             font-size: 28px;
@@ -47,17 +96,17 @@
             letter-spacing: 2px;
             text-decoration: none;
         }
-        
+
         .logo span {
             color: var(--gold);
         }
-        
+
         .nav-links {
             display: flex;
             gap: 30px;
             list-style: none;
         }
-        
+
         .nav-links a {
             color: var(--white);
             text-decoration: none;
@@ -67,15 +116,15 @@
             text-transform: uppercase;
             transition: color 0.3s ease;
         }
-        
+
         .nav-links a:hover {
             color: var(--gold);
         }
-        
+
         /* Hero Section */
         .fleet-hero {
             height: 50vh;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=80');
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=80');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -84,7 +133,7 @@
             text-align: center;
             color: var(--white);
         }
-        
+
         .fleet-hero h1 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 64px;
@@ -92,7 +141,7 @@
             margin-bottom: 20px;
             letter-spacing: 2px;
         }
-        
+
         .fleet-hero p {
             font-size: 18px;
             font-weight: 300;
@@ -100,33 +149,33 @@
             color: var(--gold);
             text-transform: uppercase;
         }
-        
+
         /* Fleet Content */
         .fleet-content {
             max-width: 1400px;
             margin: 100px auto;
             padding: 0 50px;
         }
-        
+
         .content-intro {
             text-align: center;
             margin-bottom: 80px;
         }
-        
+
         .content-intro h2 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 42px;
             font-weight: 700;
             margin-bottom: 20px;
         }
-        
+
         .gold-line {
             width: 80px;
             height: 2px;
             background-color: var(--gold);
             margin: 0 auto 30px;
         }
-        
+
         .content-intro p {
             font-size: 16px;
             line-height: 1.9;
@@ -134,7 +183,7 @@
             max-width: 800px;
             margin: 0 auto;
         }
-        
+
         /* Vehicle Cards */
         .vehicle-card {
             display: grid;
@@ -143,23 +192,23 @@
             margin-bottom: 100px;
             align-items: center;
         }
-        
+
         .vehicle-card:nth-child(even) {
             direction: rtl;
         }
-        
-        .vehicle-card:nth-child(even) > * {
+
+        .vehicle-card:nth-child(even)>* {
             direction: ltr;
         }
-        
+
         .vehicle-image {
             width: 100%;
             height: 400px;
             object-fit: cover;
             border: 3px solid var(--gold);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
         }
-        
+
         .vehicle-info h3 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 36px;
@@ -167,7 +216,7 @@
             color: var(--charcoal);
             margin-bottom: 10px;
         }
-        
+
         .vehicle-category {
             color: var(--gold);
             font-size: 14px;
@@ -176,42 +225,42 @@
             text-transform: uppercase;
             margin-bottom: 20px;
         }
-        
+
         .vehicle-description {
             font-size: 15px;
             line-height: 1.8;
             color: var(--gray);
             margin-bottom: 30px;
         }
-        
+
         .vehicle-specs {
             background-color: var(--cream);
             padding: 25px;
             margin-bottom: 25px;
         }
-        
+
         .specs-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 15px;
         }
-        
+
         .spec-item {
             display: flex;
             align-items: center;
             gap: 10px;
             font-size: 14px;
         }
-        
+
         .spec-icon {
             color: var(--gold);
             font-size: 16px;
         }
-        
+
         .vehicle-features {
             margin-bottom: 25px;
         }
-        
+
         .vehicle-features h4 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 20px;
@@ -219,13 +268,13 @@
             margin-bottom: 15px;
             color: var(--charcoal);
         }
-        
+
         .features-list {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
         }
-        
+
         .feature-item {
             display: flex;
             align-items: center;
@@ -233,13 +282,13 @@
             font-size: 13px;
             color: var(--gray);
         }
-        
+
         .feature-item::before {
             content: '✓';
             color: var(--gold);
             font-weight: bold;
         }
-        
+
         .book-vehicle-btn {
             background-color: var(--gold);
             color: var(--white);
@@ -254,12 +303,12 @@
             text-decoration: none;
             display: inline-block;
         }
-        
+
         .book-vehicle-btn:hover {
             background-color: transparent;
             color: var(--gold);
         }
-        
+
         /* CTA Section */
         .cta-section {
             text-align: center;
@@ -268,20 +317,20 @@
             color: var(--white);
             margin-top: 50px;
         }
-        
+
         .cta-section h2 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 42px;
             font-weight: 700;
             margin-bottom: 20px;
         }
-        
+
         .cta-section p {
             font-size: 16px;
             color: var(--light-gray);
             margin-bottom: 40px;
         }
-        
+
         .btn-primary {
             display: inline-block;
             background-color: var(--gold);
@@ -297,12 +346,12 @@
             text-decoration: none;
             margin: 0 10px;
         }
-        
+
         .btn-primary:hover {
             background-color: transparent;
             color: var(--gold);
         }
-        
+
         /* Footer */
         footer {
             background-color: var(--charcoal);
@@ -310,45 +359,45 @@
             padding: 60px 50px 30px;
             text-align: center;
         }
-        
+
         footer p {
             font-size: 13px;
             color: var(--gray);
         }
-        
+
         /* Responsive */
         @media (max-width: 968px) {
             nav {
                 padding: 20px 30px;
             }
-            
+
             .nav-links {
                 display: none;
             }
-            
+
             .fleet-hero h1 {
                 font-size: 42px;
             }
-            
+
             .fleet-content {
                 padding: 0 30px;
                 margin: 60px auto;
             }
-            
+
             .vehicle-card {
                 grid-template-columns: 1fr;
                 gap: 40px;
                 margin-bottom: 60px;
             }
-            
+
             .vehicle-card:nth-child(even) {
                 direction: ltr;
             }
-            
+
             .vehicle-image {
                 height: 300px;
             }
-            
+
             .specs-grid,
             .features-list {
                 grid-template-columns: 1fr;
@@ -356,8 +405,14 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Navigation -->
+
+    <div class="mobile-header">
+        <a href="index.html" class="logo">FAZA<span>NAH</span></a>
+        <a href="index.html" class="back-link-mobile">← Back to Home</a>
+    </div>
     <nav>
         <a href="index.html" class="logo">FAZA<span>NAH</span></a>
         <ul class="nav-links">
@@ -366,8 +421,9 @@
             <li><a href="fleet.html">Fleet</a></li>
             <li><a href="about.html">About</a></li>
         </ul>
+
     </nav>
-    
+
     <!-- Hero Section -->
     <section class="fleet-hero">
         <div>
@@ -375,28 +431,32 @@
             <p>Luxury. Comfort. Performance.</p>
         </div>
     </section>
-    
+
     <!-- Fleet Content -->
     <section class="fleet-content">
         <div class="content-intro">
             <h2>Experience Unparalleled Luxury</h2>
             <div class="gold-line"></div>
             <p>
-                Our meticulously maintained fleet represents the pinnacle of automotive excellence. Each vehicle is selected for its superior comfort, advanced technology, and commanding presence, ensuring you travel in absolute luxury and style.
+                Our meticulously maintained fleet represents the pinnacle of automotive excellence. Each vehicle is
+                selected for its superior comfort, advanced technology, and commanding presence, ensuring you travel in
+                absolute luxury and style.
             </p>
         </div>
-        
+
         <!-- Mercedes-Benz S-Class -->
         <div class="vehicle-card">
             <img src="images/s-class.jpg" alt="Mercedes-Benz S-Class" class="vehicle-image">
-            
+
             <div class="vehicle-info">
                 <div class="vehicle-category">Executive Sedan</div>
                 <h3>Mercedes-Benz S-Class</h3>
                 <p class="vehicle-description">
-                    The flagship of luxury sedans, the S-Class epitomizes automotive excellence with its refined elegance, cutting-edge technology, and whisper-quiet cabin. Perfect for executives and discerning clients who demand nothing but the best.
+                    The flagship of luxury sedans, the S-Class epitomizes automotive excellence with its refined
+                    elegance, cutting-edge technology, and whisper-quiet cabin. Perfect for executives and discerning
+                    clients who demand nothing but the best.
                 </p>
-                
+
                 <div class="vehicle-specs">
                     <div class="specs-grid">
                         <div class="spec-item">
@@ -417,7 +477,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="vehicle-features">
                     <h4>Premium Features</h4>
                     <div class="features-list">
@@ -429,22 +489,24 @@
                         <div class="feature-item">Champagne cooler</div>
                     </div>
                 </div>
-                
+
                 <a href="booking.html" class="book-vehicle-btn">Reserve This Vehicle</a>
             </div>
         </div>
-        
+
         <!-- BMW 7 Series -->
         <div class="vehicle-card">
             <img src="images/bmw-suv.jpg" alt="BMW 7 Series" class="vehicle-image">
-            
+
             <div class="vehicle-info">
                 <div class="vehicle-category">Executive SUV</div>
                 <h3>BMW SUV</h3>
                 <p class="vehicle-description">
-                    Dynamic luxury meets cutting-edge innovation in the BMW 7 Series. This flagship sedan delivers an exceptional blend of performance, technology, and comfort, ideal for business professionals who appreciate both power and refinement.
+                    Dynamic luxury meets cutting-edge innovation in the BMW 7 Series. This flagship sedan delivers an
+                    exceptional blend of performance, technology, and comfort, ideal for business professionals who
+                    appreciate both power and refinement.
                 </p>
-                
+
                 <div class="vehicle-specs">
                     <div class="specs-grid">
                         <div class="spec-item">
@@ -465,7 +527,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="vehicle-features">
                     <h4>Premium Features</h4>
                     <div class="features-list">
@@ -477,22 +539,24 @@
                         <div class="feature-item">Wireless charging</div>
                     </div>
                 </div>
-                
+
                 <a href="booking.html" class="book-vehicle-btn">Reserve This Vehicle</a>
             </div>
         </div>
-        
+
         <!-- Range Rover -->
         <div class="vehicle-card">
             <img src="images/rover-suv.jpg" alt="Range Rover" class="vehicle-image">
-            
+
             <div class="vehicle-info">
                 <div class="vehicle-category">Luxury SUV</div>
                 <h3>Range Rover</h3>
                 <p class="vehicle-description">
-                    Commanding presence meets unmatched luxury in the Range Rover. This iconic SUV offers exceptional versatility with its elevated seating position, superior comfort, and go-anywhere capability, perfect for any occasion or terrain.
+                    Commanding presence meets unmatched luxury in the Range Rover. This iconic SUV offers exceptional
+                    versatility with its elevated seating position, superior comfort, and go-anywhere capability,
+                    perfect for any occasion or terrain.
                 </p>
-                
+
                 <div class="vehicle-specs">
                     <div class="specs-grid">
                         <div class="spec-item">
@@ -513,7 +577,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="vehicle-features">
                     <h4>Premium Features</h4>
                     <div class="features-list">
@@ -525,22 +589,24 @@
                         <div class="feature-item">Premium wood trim</div>
                     </div>
                 </div>
-                
+
                 <a href="booking.html" class="book-vehicle-btn">Reserve This Vehicle</a>
             </div>
         </div>
-        
+
         <!-- Mercedes-Benz V-Class -->
         <div class="vehicle-card">
             <img src="images/v-class.jpg" alt="Mercedes-Benz V-Class" class="vehicle-image">
-            
+
             <div class="vehicle-info">
                 <div class="vehicle-category">Luxury Van</div>
                 <h3>Mercedes-Benz V-Class</h3>
                 <p class="vehicle-description">
-                    Spacious luxury for larger groups. The V-Class combines Mercedes-Benz refinement with versatile seating for up to 7 passengers, making it ideal for corporate teams, families, or group airport transfers without compromising on comfort.
+                    Spacious luxury for larger groups. The V-Class combines Mercedes-Benz refinement with versatile
+                    seating for up to 7 passengers, making it ideal for corporate teams, families, or group airport
+                    transfers without compromising on comfort.
                 </p>
-                
+
                 <div class="vehicle-specs">
                     <div class="specs-grid">
                         <div class="spec-item">
@@ -561,7 +627,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="vehicle-features">
                     <h4>Premium Features</h4>
                     <div class="features-list">
@@ -573,22 +639,25 @@
                         <div class="feature-item">LED ambient lighting</div>
                     </div>
                 </div>
-                
+
                 <a href="booking.html" class="book-vehicle-btn">Reserve This Vehicle</a>
             </div>
         </div>
-        
+
         <!-- Audi A8 -->
         <div class="vehicle-card">
-            <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80" alt="Audi A8" class="vehicle-image">
-            
+            <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80" alt="Audi A8"
+                class="vehicle-image">
+
             <div class="vehicle-info">
                 <div class="vehicle-category">Executive Sedan</div>
                 <h3>Audi A8</h3>
                 <p class="vehicle-description">
-                    Progressive luxury with sophisticated technology. The Audi A8 combines understated elegance with advanced features and exceptional comfort, perfect for executives who appreciate refined performance and innovative design.
+                    Progressive luxury with sophisticated technology. The Audi A8 combines understated elegance with
+                    advanced features and exceptional comfort, perfect for executives who appreciate refined performance
+                    and innovative design.
                 </p>
-                
+
                 <div class="vehicle-specs">
                     <div class="specs-grid">
                         <div class="spec-item">
@@ -609,7 +678,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="vehicle-features">
                     <h4>Premium Features</h4>
                     <div class="features-list">
@@ -621,25 +690,27 @@
                         <div class="feature-item">Foot massager</div>
                     </div>
                 </div>
-                
+
                 <a href="booking.html" class="book-vehicle-btn">Reserve This Vehicle</a>
             </div>
         </div>
     </section>
-    
+
     <!-- CTA Section -->
     <section class="cta-section">
         <h2>Ready to Experience Luxury?</h2>
         <p>Choose your preferred vehicle and book your journey today.</p>
         <div>
             <a href="booking.html" class="btn-primary">Book Now</a>
-            <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20fleet" class="btn-primary" target="_blank">Contact Us</a>
+            <a href="https://wa.me/27111234567?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20fleet"
+                class="btn-primary" target="_blank">Contact Us</a>
         </div>
     </section>
-    
+
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 Fazanah. All rights reserved. | Wise. Knowledgeable. Intelligent.</p>
     </footer>
 </body>
+
 </html>
